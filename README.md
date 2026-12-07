@@ -1,8 +1,8 @@
 # A5
 ## Authors
-Names: [student names here]
+Names: Leo Lei Su
 
-Emails: [student emails here]
+Emails: llsu@uci.edu
 
 Note: the README template uses the word "app" to mean the "website" OR "mobile app" you build for this project.
 
