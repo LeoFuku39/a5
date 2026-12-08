@@ -32,7 +32,7 @@
   --sheet: #e9f0f6;
   --paper: #ffffff;
   --blue: #1d5fa6;
-  --signal: #f2c230;
+  --signal: #ff8214;
 
   --ion-background-color: var(--sheet);
   --ion-text-color: var(--ink);
@@ -58,8 +58,27 @@ button:hover { box-shadow: 3px 3px 0 var(--ink); }
 
 .toolbar { display: flex; gap: 12px; margin-bottom: 16px; }
 .controls { display: grid; gap: 10px; margin-bottom: 20px; max-width: 640px; }
-ion-segment { --background: var(--paper); border: 2px solid var(--ink); border-radius: 2px; }
-ion-segment-button { --color-checked: var(--ink); --indicator-color: var(--signal); --border-radius: 0; min-height: 44px; }
+
+ion-segment {
+  --background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+}
+ion-segment-button {
+  --color: var(--ink);
+  --color-hover: var(--ink);
+  --color-focused: var(--ink);
+  --color-checked: var(--ink);
+  --background-hover: rgba(15, 42, 67, 0.08);
+  --indicator-color: var(--signal);
+  --border-radius: 0;
+  --border-color: var(--ink);
+  min-height: 44px;
+  font-weight: 500;
+  opacity: 1;
+}
+ion-segment-button ion-label { color: var(--ink); opacity: 1; }
+ion-segment-button.segment-button-checked ion-label { font-weight: 700; }
 
 .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
 .frame { margin: 0; background: var(--ink); color: #fff; border-radius: 2px; overflow: hidden; }

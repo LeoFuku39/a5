@@ -3,7 +3,7 @@ import { IonContent } from '@ionic/angular';
 import { AppHeaderComponent } from '../components/app-header.component';
 import { PhotoCardComponent } from '../components/photo-card.component';
 import { PhotoStoreService } from '../services/photo-store.service';
-import { Photo, placeKey, placeLabel } from '../photo.model';
+import { Photo, placeKey } from '../photo.model';
 
 @Component({
   selector: 'app-places',
@@ -16,7 +16,7 @@ import { Photo, placeKey, placeLabel } from '../photo.model';
       @if (!groups().length) { <p class="empty">Add photos on the Photos page to see them grouped by place.</p> }
       @for (g of groups(); track g.key) {
         <section [attr.aria-labelledby]="'h-' + g.key">
-          <h2 [id]="'h-' + g.key">{{ g.label }} <span class="count">{{ g.photos.length }}</span></h2>
+          <h2 [id]="'h-' + g.key">{{ store.placeName(g.key) }} <span class="count">{{ g.photos.length }}</span></h2>
           <div class="grid">
             @for (p of g.photos; track p.id) {
               <app-photo-card [photo]="p" (remove)="store.remove($event)"></app-photo-card>
@@ -34,7 +34,7 @@ export class PlacesPage implements OnInit {
       map.set(k, [...(map.get(k) ?? []), p]);
     }
     return [...map.entries()]
-      .map(([key, photos]) => ({ key, label: placeLabel(key), photos: photos.sort((a, b) => b.takenAt - a.takenAt) }))
+      .map(([key, photos]) => ({ key, photos: photos.sort((a, b) => b.takenAt - a.takenAt) }))
       .sort((a, b) => (a.key === 'none' ? 1 : b.key === 'none' ? -1 : b.photos.length - a.photos.length));
   });
 

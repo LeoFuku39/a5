@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
-import { Photo } from '../photo.model';
+import { Photo, placeKey } from '../photo.model';
+import { PhotoStoreService } from '../services/photo-store.service';
 
 // Reused in the gallery and on the places page.
 @Component({
@@ -14,7 +15,7 @@ import { Photo } from '../photo.model';
         <strong>{{ photo.takenAt | date: 'MMM d, y' }}</strong>
         <span class="meta">
           {{ photo.dateSource === 'exif' ? 'Camera date' : 'File date' }}
-          @if (photo.lat != null) { · {{ photo.lat | number: '1.3-3' }}, {{ photo.lng | number: '1.3-3' }} }
+          @if (photo.lat != null) { · {{ place }} }
           @else { · no GPS }
           @if (km != null) { · {{ km | number: '1.0-0' }} km away }
         </span>
@@ -27,8 +28,14 @@ export class PhotoCardComponent {
   @Input() km: number | null = null;
   @Output() remove = new EventEmitter<string>();
 
+  constructor(private store: PhotoStoreService) {}
+
+  get place() {
+    return this.store.placeName(placeKey(this.photo));
+  }
+
   get altText() {
     const d = new Date(this.photo.takenAt).toLocaleDateString(undefined, { dateStyle: 'long' });
-    return `Photo ${this.photo.name}, taken ${d}${this.photo.lat != null ? ', with GPS location' : ''}`;
+    return `Photo ${this.photo.name}, taken ${d}${this.photo.lat != null ? ', in ' + this.place : ''}`;
   }
 }
