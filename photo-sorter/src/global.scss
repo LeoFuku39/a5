@@ -25,6 +25,57 @@
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap');
+
+:root {
+  --ink: #0f2a43;
+  --sheet: #e9f0f6;
+  --paper: #ffffff;
+  --blue: #1d5fa6;
+  --signal: #f2c230;
+
+  --ion-background-color: var(--sheet);
+  --ion-text-color: var(--ink);
+  --ion-color-primary: var(--blue);
+  --ion-toolbar-background: var(--ink);
+  --ion-toolbar-color: #fff;
+  --ion-font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+h1, h2, ion-title { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.01em; }
+ion-title { font-size: 1.3rem; }
+ion-toolbar { border-bottom: 4px solid var(--signal); }
+ion-toolbar ion-button { --color: #fff; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; text-decoration-color: transparent; }
+ion-toolbar ion-button[aria-current='page'] { text-decoration-color: var(--signal); }
+
+button {
+  font: inherit; cursor: pointer; padding: 10px 16px; min-height: 44px;
+  border: 2px solid var(--ink); border-radius: 2px; background: var(--paper); color: var(--ink);
+}
+button.primary { background: var(--signal); font-weight: 700; }
+button:hover { box-shadow: 3px 3px 0 var(--ink); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+.toolbar { display: flex; gap: 12px; margin-bottom: 16px; }
+.controls { display: grid; gap: 10px; margin-bottom: 20px; max-width: 640px; }
+ion-segment { --background: var(--paper); border: 2px solid var(--ink); border-radius: 2px; }
+ion-segment-button { --color-checked: var(--ink); --indicator-color: var(--signal); --border-radius: 0; min-height: 44px; }
+
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.frame { margin: 0; background: var(--ink); color: #fff; border-radius: 2px; overflow: hidden; }
+.frame img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.frame figcaption { display: grid; gap: 4px; padding: 10px 12px 12px; font-size: 0.9rem; }
+.frame .meta { opacity: 0.85; font-size: 0.8rem; }
+.frame button { justify-self: start; margin-top: 6px; min-height: 36px; padding: 4px 12px; border-color: #fff; background: transparent; color: #fff; }
+.frame button:hover { box-shadow: none; background: rgba(255, 255, 255, 0.15); }
+
+section h2 { margin: 28px 0 12px; border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
+.count { background: var(--signal); padding: 0 8px; border-radius: 2px; font-size: 0.9rem; margin-left: 6px; }
+.note { max-width: 60ch; }
+.empty { max-width: 48ch; padding: 24px; border: 2px dashed var(--ink); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 /**
  * Ionic Dark Mode
  * -----------------------------------------------------
