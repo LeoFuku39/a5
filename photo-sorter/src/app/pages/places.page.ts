@@ -1,5 +1,5 @@
 import { Component, OnInit, computed } from '@angular/core';
-import { IonContent } from '@ionic/angular/standalone';
+import { IonContent } from '@ionic/angular';
 import { AppHeaderComponent } from '../components/app-header.component';
 import { PhotoCardComponent } from '../components/photo-card.component';
 import { PhotoStoreService } from '../services/photo-store.service';

@@ -1,5 +1,5 @@
 import { Component, OnInit, computed, signal } from '@angular/core';
-import { IonContent, IonSegment, IonSegmentButton, IonLabel } from '@ionic/angular/standalone';
+import { IonContent, IonSegment, IonSegmentButton, IonLabel } from '@ionic/angular';
 import { AppHeaderComponent } from '../components/app-header.component';
 import { PhotoCardComponent } from '../components/photo-card.component';
 import { PhotoStoreService } from '../services/photo-store.service';
